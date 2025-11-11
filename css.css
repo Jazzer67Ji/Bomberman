@@ -1,0 +1,121 @@
+* {.game-board {
+
+    margin: 0;    display: grid;
+
+    padding: 0;    grid-template-columns: repeat(15, 40px);
+
+}    grid-template-rows: repeat(13, 40px);
+
+    gap: 1px;
+
+body {    background-color: #000;
+
+    font-family: Arial, sans-serif;    padding: 10px;
+
+    display: flex;    border: 2px solid #333;
+
+    flex-direction: column;}
+
+    align-items: center;
+
+    justify-content: center;.cell {
+
+    min-height: 100vh;    width: 40px;
+
+    background-color: #222;    height: 40px;
+
+}    box-sizing: border-box;
+
+}
+
+h1 {
+
+    color: #FFF;.wall {
+
+    margin-bottom: 20px;    background-color: darkgray;
+
+}    border: 2px solid gray;
+
+}
+
+canvas {
+
+    border: 3px solid #666;.brick {
+
+    background-color: #000;    background-color: brown;
+
+    margin-bottom: 20px;    border: 1px solid brown;
+
+    display: block;}
+
+}
+
+.empty {
+
+#info {    background-color: green;
+
+    color: #FFF;}
+
+    background-color: #333;
+
+    padding: 15px;.player {
+
+    border-radius: 5px;    background-color: blue;
+
+    max-width: 600px;    border: 2px solid darkblue;
+
+    text-align: center;    position: relative;
+
+}}
+
+
+
+#info p {.player::before {
+
+    margin: 5px 0;    content: "P";
+
+    line-height: 1.6;    color: white;
+
+}    font-weight: bold;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.bomb {
+    background-color: black;
+    border: 2px solid yellow;
+    border-radius: 50%;
+    position: relative;
+}
+
+.bomb::before {
+    content: "💣";
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    font-size: 20px;
+}
+
+.explosion {
+    background-color: orange;
+    border: 2px solid red;
+    animation: explode 0.3s;
+}
+
+@keyframes explode {
+    0% { background-color: yellow; }
+    50% { background-color: orange; }
+    100% { background-color: red; }
+}
+
+#info {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
